@@ -1,5 +1,31 @@
 # PQ DAW
 
+## Install
+
+```bash
+bun add @pandaqi/pq-daw
+```
+
+```js
+import "@pandaqi/pq-daw/auto"; // initializes every .pq-daw-wrapper on the page
+```
+
+The repository's `static/` folder holds the icons and impulse responses the widget loads; copy it
+into your site's static folder. The standalone IIFE at `dist/pq-daw.global.js` exposes
+`globalThis.PQ_DAW`.
+
+### Styles
+
+`dist/styles.css` is the complete stylesheet: link it and the DAW looks right.
+
+```html
+<link rel="stylesheet" href="node_modules/@pandaqi/pq-daw/dist/styles.css">
+```
+
+If you use sass, `dist/sass/_daw.scss` is the same stylesheet as a partial you can compile into your
+own bundle. The DAW is deliberately not themed (light/dark), because its colours come from the
+tracks themselves.
+
 **Pandaqi DAW** is a small, limited web implementation of a "Digital Audio Workstation". 
 
 It uses vanilla website code (HTML, CSS, JavaScript), no dependencies, so it stays small and can be embedded into any web page.
@@ -14,21 +40,24 @@ It was designed to plug into the Hugo static website generator that powers Panda
 
 ![An example of what the DAW looks like](pq-daw-header.webp)
 
-## How to use it?
+## How to use it
 
-Three steps.
-
-* Download all files in the `dist` folder.
-* Place the `static` assets on your own (local) server (icons, extra sound files for the reverb plugin, ...)
-* Load the CSS and JS files on your page.
+```js
+import "@pandaqi/pq-daw/auto";
+```
 
 Any element with the class `pq-daw-wrapper` is automatically turned into a small DAW widget.
 
-> The Hugo stuff is **optional**. It just provides a faster way to initialize a DAW with specific settings by utilizing the _shortcodes_. You can create the DAW completely from script, or recreate these few simple HTML nodes in your own system.
+The package ships what the widget loads at runtime under `dist/static/daw/`: the icons
+(`daw/assets/pq_daw_icons.webp`) and the impulse responses (`daw/impulse_responses/`). Copy
+`dist/static` into your site's static root; if you serve it elsewhere, update the CSS
+`background-image` path and the `baseURL` in the reverb plugin.
 
-> If you place the static assets somewhere else, you'll need to update the URL path to it in the CSS.
+A plain `<script>` tag also works: `dist/pq-daw.global.js` sets `globalThis.PQ_DAW`.
 
-> Alternatively: include the TypeScript assets from `src` directly into your project and import the parts you need right into your code.
+> The Hugo shortcodes in `dist/hugo/_shortcodes` are **optional**. They are just a faster way to initialize a DAW
+> with specific settings. You can create the DAW completely from script, or recreate these few simple
+> HTML nodes in your own system.
 
 ## What can it do?
 

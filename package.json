@@ -1,0 +1,76 @@
+{
+  "name": "@pandaqi/pq-daw",
+  "version": "1.0.0",
+  "description": "A browser DAW widget built on the Web Audio API: tracks, parts, plugins, recording and playback.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Pandaqi",
+  "homepage": "https://github.com/Pandaqi/pq-daw#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pandaqi/pq-daw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pandaqi/pq-daw/issues"
+  },
+  "keywords": [
+    "daw",
+    "audio",
+    "web-audio",
+    "music",
+    "tracks",
+    "recorder",
+    "pandaqi"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "default": "./dist/auto.js"
+    },
+    "./global": {
+      "types": "./dist/global.d.ts",
+      "default": "./dist/global.js"
+    },
+    "./package.json": "./package.json",
+    "./styles.css": "./dist/styles.css",
+    "./sass/*": "./dist/sass/*",
+    "./hugo/*": "./dist/hugo/*",
+    "./static/*": "./dist/static/*",
+    "./*.js": "./dist/*.js",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "pq-daw-header.webp",
+    "README.md",
+    "DOCS.md",
+    "ROADMAP.md",
+    "LICENSE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "bun run build",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2",
+    "typescript": "5.9.3",
+    "vitepress": "^1.6.4"
+  }
+}

@@ -2,7 +2,11 @@
 @use "sass:list";
 @use "sass:color";
 
-@use "modules/_globals.scss" as g;
+
+
+// NOTE: this whole stylesheet is non-themed (dark/light), 
+// Because most of it depends on DAW colors and randomized track colors,
+// so theming it is senseless
 
 @mixin slider-thumb
 {
@@ -110,7 +114,8 @@ $icons: (
 
 .pq-daw-wrapper {
     .icon {
-        background-image: url(/tutorials/daw/assets/pq_daw_icons.webp);
+        // relative to the compiled stylesheet (css/style.css), so the site also works outside /tutorials/
+        background-image: url("../daw/assets/pq_daw_icons.webp");
         width: 32px;
         height: 32px;
         background-size: cover;
@@ -188,7 +193,7 @@ $icons: (
 
         .track-effects {
             overflow: auto;
-            height: 50px; // @IMPROV: dynamically calculate this in JavaScript? (for the trackheight might change)
+            height: 50px; // @TODO: dynamically calculate this in JavaScript? (for the trackheight might change)
 
             display: flex;
             flex-wrap: wrap;
@@ -489,4 +494,7 @@ select {
         transform: rotate(90deg);
         z-index: 2000;
     }
+}
+.pq-daw-wrapper:not(:has(canvas)) {
+    min-height: 10em;
 }

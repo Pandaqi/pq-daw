@@ -1,0 +1,12 @@
+{
+    "name": "@pandaqi/pq-daw",
+    "bundle": "pq-daw.global.js",
+    "static": [
+        ["src/sass", "sass"],
+        ["src/hugo", "hugo"],
+        ["static/daw", "static/daw"]
+    ],
+    "css": [
+        ["src/sass/pq-daw.scss", "styles.css"]
+    ]
+}

@@ -35,7 +35,7 @@ export default class Delay extends PluginTemplate
         const useRepetitions = (numRepetitions > 0);
         const delayParams = { delayTime: delayTime, maxDelayTime: maxDelayTime };
 
-        const pingPong = (getProp(node, "pingPong") == "true") ?? false; 
+        const pingPong = (getProp(node, "pingPong") == "true"); 
 
         // REPETITIONS
         // we create all the delays beforehand
